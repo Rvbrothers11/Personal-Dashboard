@@ -21,3 +21,8 @@ function updateClock() {
 updateClock();
 setInterval(updateClock, 1000);
 
+document.getElementById('search-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const query = document.getElementById('search-input').value;
+    if (query) window.location.href = `https://www.google.com/search?q=${query}`;
+});
