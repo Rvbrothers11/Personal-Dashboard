@@ -298,7 +298,11 @@ body {
     padding-top: 15px;
 }
 
-.spotify-module { padding: 0; overflow: hidden; }
+.spotify-module { 
+    padding: 0; 
+    overflow: hidden; 
+    
+}
 
 .view-section {
     display: none;
