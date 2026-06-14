@@ -26,48 +26,72 @@
             <a href="https://github.com">GitHub</a>
             <a href="https://chat.openai.com">ChatGPT</a>
         </header>
+    
+
+        <div class="center-console">
+            <h1 id="time-display">00:00:00</h1>
+            <h2 id="date-display">Day, Month 00, 0000</h2>
+
+            <form id="search-form">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" id="search-input" placeholder="Search the web..." autocomplete="off">
+            </form>
+        </div>
+        
+        <div clas="module-grid">
+            <div class="module notes-module">
+                <textare id="scratchpad" placeholder="Type your notes here... They will save automatically!"></textare>
+            </div>
+
+            <div class="module todo-module">
+                <h3>Todo List</h3>
+                <ul id="todo-list"></ul>
+                <input type="text" id="new-todo" placeholder="Add task and press Enter...">
+            </div>
+
+            <div class="module password-module">
+                <h3>Password Generator</h3>
+                <div class="password-display-box">
+                    <span id="password-display">Click Generate</span>
+                </div>
+                
+                <div class="password-controls">
+                    <label>Length: <span id="length-val">12</span></label>
+                    <input type="range" id="password-length" min="8" max="32" value="12">
+
+                    <label class="toggle-label">
+                        Include Symbols (!@#$)
+                        <input type="checkbox" id="include-symbols" checked>
+                    </label>
+                </div>
+                <button id="generate-btn" class="action-btn">Generate & Copy</button>
+            </div>
+
+            <div class="module stopwatch-module">
+                <h3>Stopwatch</h3>
+                <div class="stopwatch-display" id="stopwatch-display">00:00.00</div>
+                <div class="stopwatch-controls">
+                    <button id="sw-start" class="action-btn">Start</button>
+                    <button id="sw-pause" class="action-btn" secondary-btn>Pause</button>
+                    <button id="sw-stop" class="action-btn" secondary button>Reset</button>
+                </div>
+            </div>
+
+            <div class="module breathing-module">
+                <h3>Breathing Exercise</h3>
+                <div class="breathing-circle-container">
+                    <div id="breathing-circle" class="breathing-circle"></div>
+                        <span id="breathing-text">Ready</span>
+                </div>
+                <button id="breathe-btn" class="action-btn"> Start 4-7-8 Breathing</button>
+            </div>
+
+            <div class="module spotify-module">
+                <iframe style="border-radius:12px" src="https://open.spotify.com/embed/playlist/37i9dQZF1DXcBWIGoYBM5M?utm_source=generator&theme=0" width="100%" height="100%" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>"
+            </div>
+        </div>
     </main>
 
-    <div class="center-console">
-        <h1 id="time-display">00:00:00</h1>
-        <h2 id="date-display">Day, Month 00, 0000</h2>
-
-        <form id="search-form">
-            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-            <input type="text" id="search-input" placeholder="Search the web..." autocomplete="off">
-        </form>
-    </div>
-    
-    <div clas="module-grid">
-        <div class="module notes-module">
-            <textare id="scratchpad" placeholder="Type your notes here... They will save automatically!"></textare>
-        </div>
-
-        <div class="module todo-module">
-            <h3>Todo List</h3>
-            <ul id="todo-list"></ul>
-            <input type="text" id="new-todo" placeholder="Add task and press Enter...">
-        </div>
-
-        <div class="module password-module">
-            <h3>Password Generator</h3>
-            <div class="password-display-box">
-                <span id="password-display">Click Generate</span>
-            </div>
-            
-            <div class="password-controls">
-                <label>Length: <span id="length-val">12</span></label>
-                <input type="range" id="password-length" min="8" max="32" value="12">
-
-                <label class="toggle-label">
-                    Include Symbols (!@#$)
-                    <input type="checkbox" id="include-symbols" checked>
-                </label>
-            </div>
-            <button id="generate-btn" class="action-btn">Generate & Copy</button>
-        </div>
-
-    </div>
+    <script src="script.js"></script>
 </body>
-
 </html>
