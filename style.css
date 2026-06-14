@@ -22,3 +22,14 @@ body {
     height: 100vh;
     overflow: hidden;
 }
+
+.sidebar {
+    width: 65px;
+    background-color: #0f172a;
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 25px;
+    gap: 35px;
+}
