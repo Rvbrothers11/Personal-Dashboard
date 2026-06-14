@@ -141,6 +141,13 @@ body {
     min-height: 250px;
 }
 
+.modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
 .module h3 {
     font-size: 1.1rem;
     color: var(--text-main);
@@ -301,7 +308,7 @@ body {
 .spotify-module { 
     padding: 0; 
     overflow: hidden; 
-    
+
 }
 
 .view-section {
