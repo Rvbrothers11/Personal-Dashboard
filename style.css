@@ -55,3 +55,22 @@ body {
     padding: 20px 40px;
     overflow-y: auto;
 }
+
+.top-links {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    padding: 10px;
+}
+
+.top-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.top-links a:hover {
+    color: var(--text-main)
+}
