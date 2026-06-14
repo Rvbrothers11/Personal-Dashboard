@@ -176,3 +176,71 @@ body {
     background-color: var(--border-color);
 }
 
+.password-display-box {
+    background-color: #0f172a;
+    padding: 15px;
+    border-radius: 6px;
+    text-align: center;
+    font-family: monospace;
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    border: 1px solid var(--border-color);
+    word-break: break-all;
+}
+
+.password-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.password-controls input[type="range"] {
+    accent-color: var(--accent-color);
+}
+
+.toggle-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.stopwatch-display {
+    font-size: 3rem;
+    font-family: monospace;
+    text-align: center;
+    margin: 20px 0;
+    color: var(--accent-color);
+}
+
+.stopwatch-controls {
+    display: flex;
+    gap: 10px;
+    margin-top: auto;
+}
+
+.breathing-circle-container {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    min-height: 150px;
+}
+
+.breathing-circle {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-color: rgba(56, 189, 248, 0.2);
+    border: 2px var(--accent-color);
+    transition: all linear;
+}
+
+#breathing-text {
+    position: absolute;
+    font-weight: 600;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
