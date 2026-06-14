@@ -27,6 +27,28 @@
             <a href="https://chat.openai.com">ChatGPT</a>
         </header>
     </main>
+
+    <div class="center-console">
+        <h1 id="time-display">00:00:00</h1>
+        <h2 id="date-display">Day, Month 00, 0000</h2>
+
+        <form id="search-form">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="search-input" placeholder="Search the web..." autocomplete="off">
+        </form>
+    </div>
+    
+    <div clas="module-grid">
+        <div class="module notes-module">
+            <textare id="scratchpad" placeholder="Type your notes here... They will save automatically!"></textare>
+        </div>
+
+        <div class="module todo-module">
+            <h3>Todo List</h3>
+            <ul id="todo-list"></ul>
+            <input type="text" id="new-todo" placeholder="Add task and press Enter...">
+        </div>
+    </div>
 </body>
 
 </html>
