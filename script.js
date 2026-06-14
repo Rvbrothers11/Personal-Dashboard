@@ -12,3 +12,12 @@ navIcons.forEach(icon => {
         document.getElementById(targetId).classList.add('active');
     });
 });
+
+function updateClock() {
+    const now = new Date();
+    document.getElementById('time-display').innerText = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit'});
+    document.getElementById('date-display').innerText = now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'});
+}
+updateClock();
+setInterval(updateClock, 1000);
+
