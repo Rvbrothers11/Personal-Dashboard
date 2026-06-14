@@ -33,3 +33,25 @@ body {
     padding-top: 25px;
     gap: 35px;
 }
+
+.nav-icon {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.nav-icon:hover {
+    color: var(--accent-color);
+}
+
+.dashboard {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 40px;
+    overflow-y: auto;
+}
