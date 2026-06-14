@@ -48,6 +48,25 @@
             <ul id="todo-list"></ul>
             <input type="text" id="new-todo" placeholder="Add task and press Enter...">
         </div>
+
+        <div class="module password-module">
+            <h3>Password Generator</h3>
+            <div class="password-display-box">
+                <span id="password-display">Click Generate</span>
+            </div>
+            
+            <div class="password-controls">
+                <label>Length: <span id="length-val">12</span></label>
+                <input type="range" id="password-length" min="8" max="32" value="12">
+
+                <label class="toggle-label">
+                    Include Symbols (!@#$)
+                    <input type="checkbox" id="include-symbols" checked>
+                </label>
+            </div>
+            <button id="generate-btn" class="action-btn">Generate & Copy</button>
+        </div>
+
     </div>
 </body>
 
