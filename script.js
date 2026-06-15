@@ -77,7 +77,7 @@ function renderTodos() {
 }
 
 function saveTodos () {
-    localStorage.setItem('dashboard_tools', JSON.stringify(todos));
+    localStorage.setItem('dashboard_todos', JSON.stringify(todos));
 }
 
 newTodoInput.addEventListener('keypress', (e) => {
