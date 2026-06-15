@@ -151,3 +151,54 @@ document.getElementById('sw-reset').addEventListener('click', () => {
     swHundredths = 0;
     updateStopwatchDisplay();
 });
+
+const breatheBtn = document.getElementById('breathe-btn');
+const breatheCircle = document.getElementById('breathing-circle');
+const breatheText = document.getElementById('breathing-text');
+let breathingActive = false;
+let breathTimeout1, breathTimeout2, breathTimeout3;
+
+breatheBtn.addEventListener('click', () => {
+    if (breathingActive) {
+        breathingActive = false;
+        breatheBtn.innerText = "Start 4-7-8 Breathing";
+        breatheText.innerText = "Ready";
+        breatheCircle.style.transform = "scale(1)";
+        breatheCircle.style.transform = "transform 0.5s ease";
+        clearTimeout(breathTimemout1);
+        clearTimeout(breathTimeout2);
+        clearTimeout(breathTimeout3);
+        return;
+    }
+
+    breathingActive = true;
+    breatheBtn.innerText = "Stop Exercise";
+    runBreathingCycle();
+});
+
+function runBreathingCycle () {
+    if (!breathingActive) return;
+
+    breatheText.innerText = "Inhale...";
+    breatheCircle.style.transition = "transform 4s ease-in-out";
+    breatheCircle.style.transform = "scale(1.8)";
+
+    breatheTimeout1 = setTimeout(() => {
+        if (!breathingActive) return;
+
+        breatheText.innerText = "Hold...";
+
+        breatheTimeout2 = setTimeout(() =>{
+            if (!breathingActive) return;
+
+            breatheText.innerText = "Exhale...";
+            breatheCircle.style.transition = "transform 8s ease-in-out";
+            breatheCircle.style.transform = "scale(1)";
+
+            breathTimeout3 = setTimeout(() => {
+                if (!breathingActive) return;
+                runBreathingCycle();
+            }, 8000);
+        }, 7000);
+    }, 4000);
+}
