@@ -27,6 +27,59 @@ document.getElementById('search-form').addEventListener('submit', (e) => {
     if (query) window.location.href = `https://www.google.com/search?q=${query}`;
 });
 
+const topLinksContainer = document.getElementById('top-links-container');
+
+const defaultLinks = [
+    { name: 'Gmail', url: 'https://gmail.com'},
+    { name: 'WhatsApp', url: 'https://web.whatsapp.com'},
+    { name: 'GitHub', url: 'https://github.com'},
+    { name: 'ChatGPT', url: 'https://chat.openai.com'}
+];
+
+let customLinks = JSON.parse(localStorage.getItem('dashboard_links')) || defaultLinks;
+
+function renderLinks() {
+    topLinksContainer.innerHTML = '';
+
+    customLinks.forEach((link, index) => {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'link-wrapper';
+
+        const a = document.createElement('a');
+        a.href = link.url;
+        a.innerText = link.name;
+
+        const delBtn = document.createElement('button');
+        delBtn.className = 'delete-link-btn';
+        delBtn.innerText = '×';
+        delBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            customLinks.splice(index, 1);
+            saveLinks();
+            renderLinks();
+        });
+
+        wrapper.appendChild(a);
+        wrapper.appendChild(delBtn);
+        topLinksContainer.appendChild(wrapper);
+    });
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 const scratchpad = document.getElementById('scratchpad');
 
 if (localStorage.getItem('dashboard_notes')) {
