@@ -27,3 +27,66 @@ document.getElementById('search-form').addEventListener('submit', (e) => {
     if (query) window.location.href = `https://www.google.com/search?q=${query}`;
 });
 
+const scratchpad = document.getElementById('scratchpad');
+
+if (localStorage.getItem('dashboard_boards')) {
+    scratchpad.value = localStorage.getItem('dashboard_notes');
+}
+
+scratchpad.addEventListener('input', () => {
+    localStorage.setItem('dashboard_notes', scratchpad.value);
+});
+
+const todoList = document.getElementById('todo-list');
+const newTodoInput = document.getElementById('new-todo');
+let todos = JSON.parse(localStorage.getItem('dashboard_todos')) || [];
+
+function renderTodos() {
+    todoList.innerHTML = '';
+    todos.forEach((todo, index) => {
+        const li = document.createElement('li');
+
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.checked = todo.completed;
+        checkbox.addEventListener('change', () => {
+            todos[index].completed = !todos[index].completed;
+            saveTodos();
+            renderTodos();
+        });
+
+        const span = document.createElement('span');
+        span.innerText = todo.text;
+        if (todo.completed) {
+            span.style.textDecoration = 'line-through';
+            span.style.opacity = '0.5';
+        }
+
+        const deleteBtn = document.createElement('button');
+        deleteBtn.innerText = 'x';
+        deleteBtn.className = 'delete-btn';
+        deleteBtn.addEventListener('click', () => {
+            todos.splice(index, 1);
+            saveTodos();
+            renderTodos();
+        });
+
+        li.append(checkbox, span, deleteBtn);
+        todoList.appendChild(li);
+    });
+}
+
+function saveTodos () {
+    localStorage.setItem('dashboard_tools', JSON.stringify(todos));
+}
+
+newTodoInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter' && newTodoInput.value.trim() !== '') {
+        todos.push({ text: newTodoInput.value.trim(), completed: false });
+        saveTodos();
+        renderTodos();
+        newTodoInput.value ='';
+    }
+});
+
+renderTodos();
