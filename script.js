@@ -2,7 +2,7 @@ const navIcons = document.querySelectorAll('.nav-icon');
 const viewSections = document.querySelectorAll('.view-section');
 
 navIcons.forEach(icon => {
-    icon.addEventListener('.click', () => {
+    icon.addEventListener('click', () => {
         navIcons.forEach(nav => nav.classList.remove('active'));
         viewSections.forEach(view => view.classList.remove('active'));
 
@@ -29,7 +29,7 @@ document.getElementById('search-form').addEventListener('submit', (e) => {
 
 const scratchpad = document.getElementById('scratchpad');
 
-if (localStorage.getItem('dashboard_boards')) {
+if (localStorage.getItem('dashboard_notes')) {
     scratchpad.value = localStorage.getItem('dashboard_notes');
 }
 
@@ -123,7 +123,7 @@ generateBtn.addEventListener('click', () => {
 
 let swTimer = null;
 let swHundredths = 0;
-const swDisplay = document.getElementById('stopwatch-Display');
+const swDisplay = document.getElementById('stopwatch-display');
 
 function updateStopwatchDisplay() {
     let mins = Math.floor(swHundredths / 6000).toString().padStart(2, '0');
@@ -165,7 +165,7 @@ breatheBtn.addEventListener('click', () => {
         breatheText.innerText = "Ready";
         breatheCircle.style.transform = "scale(1)";
         breatheCircle.style.transform = "transform 0.5s ease";
-        clearTimeout(breathTimemout1);
+        clearTimeout(breathTimeout1);
         clearTimeout(breathTimeout2);
         clearTimeout(breathTimeout3);
         return;
