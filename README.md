@@ -29,7 +29,7 @@ Clone or download this repository to your computer.
 Double-click the index.html file to open it in any modern web browser (Chrome, Safari, Firefox, etc.).
 YAY It works!!!
 
-To use the site (link): https://calculator-mu-brown-78.vercel.app/
+To use the site (link): [https://calculator-mu-brown-78.vercel.app/](https://personal-dashboard-lac-three.vercel.app/)
 
 How It Works: This project is built from scratch using the core languages of the web:
 
