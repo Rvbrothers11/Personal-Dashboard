@@ -123,27 +123,40 @@ generateBtn.addEventListener('click', () => {
 
 let swTimer = null;
 let swHundredths = 0;
-const swDisplay = document.getElementById('stopwatch-display');
+const swMainDisplay = document.getElementById('sw-main');
+const swMsDisplay = document.getElementById('sw-ms');
+const lapList = document.getElementById('lap-list');
+const startStopBtn = document.getElementById('sw-start-stop');
 
 function updateStopwatchDisplay() {
-    let mins = Math.floor(swHundredths / 6000).toString().padStart(2, '0');
-    let secs = Math.floor((swHundredths % 6000) / 100).toString().padStart(2, '0');
-    let hund = (swHundredths % 100).toString().padStart(2, '0');
-    swDisplay.innerText = `${mins}:${secs}:${hund}`;
+    let totalSecs = Math.floor(swHundredths / 100);
+    let hrs = Math.floor(totalSecs / 3600).toString().padStart(2, '0');
+    let mins = Math.floor((totalSecs % 3600) / 60).toString().padStart(2, '0');
+    let secs = (totalSecs % 60).toString().padStart(2, '0');
+
+    let ms = ((swHundredths % 100) * 10).toString().padStart(3, 10);
+
+    swMainDisplay.innerText = `${hrs}:${mins}:${secs}`;
+    swMsDisplay.innerText = `:${ms}`;
 }
 
-document.getElementById('sw-start').addEventListener('click', () => {
+startStopBtn.addEventListener('click', () => {
     if (!swTimer) {
         swTimer = setInterval(() => {
             swHundredths++;
             updateStopwatchDisplay();
         }, 10);
+    } else {
+        clearInterval(swTimer);
+        swTimer = null;
     }
 });
 
-document.getElementById('sw-pause').addEventListener('click', () => {
-    clearInterval(swTimer);
-    swTimer = null;
+document.getElementById('sw-lap').addEventListener('click', () => {
+    if (swHundredths === 0) return;
+    const li = document.createElement('li');
+    li.innerHTML = `${swMainDisplay.innerText}<span style="font-size: 0.7em; color: #64748b;">${swMsDisplay.innerText}</span>`;
+    lapList.prepend(li);
 });
 
 document.getElementById('sw-reset').addEventListener('click', () => {
@@ -151,6 +164,7 @@ document.getElementById('sw-reset').addEventListener('click', () => {
     swTimer = null;
     swHundredths = 0;
     updateStopwatchDisplay();
+    lapList.innerHTML = '';
 });
 
 const breatheBtn = document.getElementById('breathe-btn');
