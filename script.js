@@ -90,3 +90,64 @@ newTodoInput.addEventListener('keypress', (e) => {
 });
 
 renderTodos();
+
+const pwdLengthSlider = document.getElementById('password-length');
+const pwdLengthVal = document.getElementById('length-val');
+const generateBtn = document.getElementById('generate-btn');
+const pwdDisplay = document.getElementById('password-display');
+const symbolsCheckbox =  document.getElementById('include-symbols');
+
+pwdLengthSlider.addEventListener('input', () => {
+    pwdLengthVal.innerText = pwdLengthSlider.value;
+});
+
+generateBtn.addEventListener('click', () => {
+    const length = pwdLengthSlider.value;
+    const includeSymbols = symbolsCheckbox.checked;
+
+    let chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    if (includeSymbols) chars += "!@#$%^&*()_+=-`~{}[]|/?,.<>;':";
+
+    let password = "";
+    for (let i = 0; i < length; i++) {
+        password += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+
+    pwdDisplay.innerText = password;
+    navigator.clipboard.writeText(password);
+
+    const originalText = generateBtn.innerText;
+    generateBtn.innerText = "copied";
+    setTimeout(() => generateBtn.innerText = originalText, 1500);
+});
+
+let swTimer = null;
+let swHundredths = 0;
+const swDisplay = document.getElementById('stopwatch-Display');
+
+function updateStopwatchDisplay() {
+    let mins = Math.floor(swHundredths / 6000).toString().padStart(2, '0');
+    let secs = Math.floor((swHundredths % 6000) / 1000).toString().padStart(2, '0');
+    swDisplay.innerText = `${mins}:${secs}.${hund}`;
+}
+
+document.getElementById('sw-start').addEventListener('click', () => {
+    if (!swTimer) {
+        swTimer = setInterval(() => {
+            swHundredths++;
+            updateStopwatchDisplay();
+        }, 10);
+    }
+});
+
+document.getElementById('sw-pause').addEventListener('click', () => {
+    clearInterval(swTimer);
+    swTimer = null;
+});
+
+document.getElementById('sw-reset').addEventListener('click', () => {
+    clearInterval(swTimer);
+    swTimer = null;
+    swHundredths = 0;
+    updateStopwatchDisplay();
+});
