@@ -128,6 +128,7 @@ const swDisplay = document.getElementById('stopwatch-display');
 function updateStopwatchDisplay() {
     let mins = Math.floor(swHundredths / 6000).toString().padStart(2, '0');
     let secs = Math.floor((swHundredths % 6000) / 1000).toString().padStart(2, '0');
+    let hund = (swHundredths % 100).toString().padStart(2, '0');
     swDisplay.innerText = `${mins}:${secs}.${hund}`;
 }
 
