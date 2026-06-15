@@ -63,22 +63,37 @@ function renderLinks() {
         wrapper.appendChild(delBtn);
         topLinksContainer.appendChild(wrapper);
     });
+
+    if (customLinks.length < 8) {
+        const addBtn = document.createElement('button');
+        addBtn.className = 'add-link-btn';
+        addBtn.innerText = '+add';  
+
+        addBtn.addEventListener('click', () => {
+            const name = prompt("Enter the website name (e.g., YouTube: )");
+            if (!name) return;
+
+            let url = prompt("Enter the full URL (e.g., https://youtube.com):");
+            if (!url) return;
+
+            if (!url.startsWith('http')) {
+                url = 'https://' + url;
+            }
+
+            customLinks.push({ name: name, url: url});
+            saveLinks();
+            renderLinks();
+        });
+
+        topLinksContainer.appendChild(addBtn);
+    }
 }
 
+function saveLinks() {
+    localStorage.setItem('dashboard_links', JSON.stringify(customLinks));
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
+renderLinks();  
 
 const scratchpad = document.getElementById('scratchpad');
 
