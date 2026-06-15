@@ -127,9 +127,9 @@ const swDisplay = document.getElementById('stopwatch-display');
 
 function updateStopwatchDisplay() {
     let mins = Math.floor(swHundredths / 6000).toString().padStart(2, '0');
-    let secs = Math.floor((swHundredths % 6000) / 1000).toString().padStart(2, '0');
+    let secs = Math.floor((swHundredths % 6000) / 100).toString().padStart(2, '0');
     let hund = (swHundredths % 100).toString().padStart(2, '0');
-    swDisplay.innerText = `${mins}:${secs}.${hund}`;
+    swDisplay.innerText = `${mins}:${secs}:${hund}`;
 }
 
 document.getElementById('sw-start').addEventListener('click', () => {
@@ -165,7 +165,7 @@ breatheBtn.addEventListener('click', () => {
         breatheBtn.innerText = "Start 4-7-8 Breathing";
         breatheText.innerText = "Ready";
         breatheCircle.style.transform = "scale(1)";
-        breatheCircle.style.transform = "transform 0.5s ease";
+        breatheCircle.style.transform = "transition 0.5s ease";
         clearTimeout(breathTimeout1);
         clearTimeout(breathTimeout2);
         clearTimeout(breathTimeout3);
@@ -184,12 +184,12 @@ function runBreathingCycle () {
     breatheCircle.style.transition = "transform 4s ease-in-out";
     breatheCircle.style.transform = "scale(1.8)";
 
-    breatheTimeout1 = setTimeout(() => {
+    breathTimeout1 = setTimeout(() => {
         if (!breathingActive) return;
 
         breatheText.innerText = "Hold...";
 
-        breatheTimeout2 = setTimeout(() =>{
+        breathTimeout2 = setTimeout(() =>{
             if (!breathingActive) return;
 
             breatheText.innerText = "Exhale...";
