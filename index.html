@@ -80,11 +80,16 @@
 
                 <div class="module stopwatch-module">
                     <h3>Stopwatch</h3>
-                    <div class="stopwatch-display" id="stopwatch-display">00:00:00</div>
-                    <div class="stopwatch-controls">
-                        <button id="sw-start" class="action-btn">Start</button>
-                        <button id="sw-pause" class="action-btn secondary-btn">Pause</button>
-                        <button id="sw-reset" class="action-btn secondary-btn">Reset</button>
+                    <div class="stopwatch-btn-group">
+                        <button id="sw-start-stop" class="action-btn">Start/Stop</button>
+                        <button id="sw-rest" class="action-btn secondary-btn">Reset</button>
+                        <button id="sw-lap" class="action-btn secondary-btn">Lap</button>
+                    </div>
+                    <div class="stopwatch-display" id="stopwatch-display">
+                        <span id="sw-main">00:00:00</span><span class="sw-ms" id="sw-ms">:000</span>
+                    </div>
+                    <div class="lap-container">
+                        <ul id="lap-list"></ul>
                     </div>
                 </div>
 
