@@ -377,3 +377,51 @@ body {
     margin-left: 15px;
     margin-top: 17px;
 }
+
+.link-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.link-wrapper a {
+    padding: 5px 8px;
+}
+
+.delete-link-btn {
+    position: absolute;
+    top: -8px;
+    right: -12px;
+    background-color: #ef4444;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    font-size: 12px;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+.link-wrapper:hover .delete-link-btn {
+    display: flex;
+}
+
+.add-link-btn {
+    background: transparent;
+    border: 1px dashed var(--text-muted);
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    transition: 0.2s;
+    margin-left: 10px;
+}
+
+.add-lin-btn:hover {
+    color: var(--text-main);
+    border-color: var(--text-main);
+}
